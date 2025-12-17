@@ -1,26 +1,62 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
+  --background: #fdfbf7; 
   --foreground: #171717;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
-  background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--background);
+  /* Dot Pattern Background */
+  background-image: radial-gradient(#e5e7eb 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #000;
+  border-radius: 0;
+}
+
+/* Utility Classes untuk Neo-Brutalism */
+@layer components {
+  /* Shadow Helpers */
+  .shadow-hard {
+    box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+  }
+  .shadow-hard-sm {
+    box-shadow: 2px 2px 0px 0px rgba(0,0,0,1);
+  }
+
+  /* Input Styling */
+  .input-brutal {
+    @apply w-full bg-white border-2 border-black p-3 text-sm transition-all placeholder:text-gray-400;
+    @apply focus:outline-none focus:ring-2 focus:ring-black/20 focus:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)];
+  }
+  
+  /* Button Styling (Black) */
+  .btn-brutal {
+    @apply bg-black text-white border-2 border-black px-4 py-2 text-sm font-medium transition-all;
+    @apply hover:-translate-y-0.5 hover:translate-x-0.5 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)];
+    @apply active:translate-x-0 active:translate-y-0 active:shadow-none;
+  }
+
+  /* Button Styling (White) */
+  .btn-brutal-white {
+    @apply bg-white text-black border-2 border-black px-4 py-2 text-sm font-medium transition-all;
+    @apply hover:-translate-y-0.5 hover:translate-x-0.5 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)];
+    @apply active:translate-x-0 active:translate-y-0 active:shadow-none;
+  }
+  
+  /* Card Styling */
+  .card-brutal {
+    @apply bg-white border-2 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)];
+  }
 }
